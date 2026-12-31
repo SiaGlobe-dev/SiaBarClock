@@ -1,0 +1,50 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-XML-PROJECT -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Authors>Elena Me (https://vk.ru/siaplc)</Authors>
+    <Company>SiaGlobe (https://siaplc.ru)</Company>
+    <Copyright>SiaGlobe © 2026 · Сайт: https://siaplc.ru · Разработчик: Elena Me · https://vk.ru/siaplc · Лицензия: MIT</Copyright>
+    <PackageProjectUrl>https://siaplc.ru</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BarClockAvalonia</RootNamespace>
+    <Product>SiaBarClock</Product>
+    <FileDescription>SiaBarClock — часы для панели задач: семисегментное табло, дата, настройки вида</FileDescription>
+    <AssemblyName>SiaBarClock</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icons\icon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Поля контролов берём из генератора имён Avalonia (общий props его выключает) -->
+    <AvaloniaNameGeneratorIsEnabled>true</AvaloniaNameGeneratorIsEnabled>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Сборка как у всех программ экосистемы: exe + нативные библиотеки рядом -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>0.1.27</Version>
+    <FileVersion>0.1.27</FileVersion>
+    <AssemblyVersion>0.1.27</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="icons\**" />
+    <ProjectReference Include="..\..\SiaKitsLab\Kits\SiaGlobe.UI.Kit\SiaGlobe.UI.Kit.csproj" />
+    <EmbeddedResource Include="ui.manifest.json" />
+    <Content Include="lang\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

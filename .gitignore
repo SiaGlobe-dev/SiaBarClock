@@ -1,0 +1,34 @@
+bin/
+obj/
+dist/
+*.user
+
+# HANDOFF.md — внутренний документ, на GitHub не заливается (передача смены).
+HANDOFF.md
+**/HANDOFF.md
+
+# ZIP-архивы в исходниках не храним — только в GitHub Releases и Sia Store.
+*.zip
+
+# Build output, local runtime data and screenshots are not source.
+build.json
+build.cmd
+config.json
+ui.json
+ui.json.bak
+*.log
+*.bak
+*.tmp
+*.exe
+*.dll
+*.pdb
+*.lnk
+*.zip
+Doc/
+/screenshots/
+/JPG/
+log/
+logs/
+_private/
+docs/
+**/docs/

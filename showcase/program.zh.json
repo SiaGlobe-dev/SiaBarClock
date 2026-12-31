@@ -1,0 +1,27 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaBarClock",
+  "lang": "zh",
+  "title": "SiaBarClock — 七段数字时钟",
+  "summary": "大型七段数字时间和日期。天气区块从 SiaPogoda 获取数据。SiaGlobe.UI.Kit 外壳。",
+  "description": [
+    {
+      "title": "Крупные часы",
+      "text": "Семисегментное табло со временем и датой."
+    },
+    {
+      "title": "Погода и стандартная оболочка",
+      "text": "Погодный блок от локального SiaPogoda; темы, языки, трей и обновление через SiaSetup."
+    }
+  ],
+  "features": [
+    "Семисегментные часы",
+    "Дата",
+    "Погода SiaPogoda",
+    "Трей",
+    "SiaGlobe.UI.Kit"
+  ],
+  "themes": [
+    "luma-1"
+  ]
+}

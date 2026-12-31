@@ -1,0 +1,27 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaBarClock",
+  "lang": "en",
+  "title": "SiaBarClock — seven-segment clock",
+  "summary": "Large seven-segment time and date display. Weather block gets data from SiaPogoda. SiaGlobe.UI.Kit shell.",
+  "description": [
+    {
+      "title": "Крупные часы",
+      "text": "Семисегментное табло со временем и датой."
+    },
+    {
+      "title": "Погода и стандартная оболочка",
+      "text": "Погодный блок от локального SiaPogoda; темы, языки, трей и обновление через SiaSetup."
+    }
+  ],
+  "features": [
+    "Семисегментные часы",
+    "Дата",
+    "Погода SiaPogoda",
+    "Трей",
+    "SiaGlobe.UI.Kit"
+  ],
+  "themes": [
+    "luma-1"
+  ]
+}
