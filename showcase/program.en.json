@@ -23,5 +23,7 @@
   ],
   "themes": [
     "luma-1"
-  ]
+  ],
+  "repo": "https://github.com/SiaGlobe-dev/SiaBarClock",
+  "releases_url": "https://github.com/SiaGlobe-dev/SiaBarClock/releases"
 }
