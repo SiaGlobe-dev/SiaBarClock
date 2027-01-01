@@ -57,10 +57,10 @@ public sealed class BarClockHost : ISiaProgramHost
     }
     public string BuildTime => "—"; public string BookNumber => "SiaBarClock"; public string GetText(string k) => this[k]; public string FormatText(string k, params object[] a) { try { return string.Format(CultureInfo.InvariantCulture, this[k], a); } catch { return this[k]; } }
     public void SetLanguage(string l) { l = (l ?? "").ToLowerInvariant(); if (_t.ContainsKey(l)) _l = l; } public string PipeName => "sia.barclock"; public int CommandCount => 0; public event Action<int>? CommandCountChanged { add { } remove { } }
-    public string? ExecuteCommand(string cmd) { if (cmd != SiaBuiltInCommands.UpdatesCheck) return null; return BarClockUpdate.TryOpen() ? this["settings.update_started"] : this["settings.update_missing"]; }
+    public string? ExecuteCommand(string cmd) { if (cmd != SiaBuiltInCommands.UpdatesCheck) return null; var launch = BarClockUpdate.TryOpen(); if (launch.Started) return this["settings.update_started"]; SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.ShowForActive(launch); return SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.MessageForActive(launch); }
     public void WriteLog(string m) { }
 }
-internal static class BarClockUpdate { public static bool TryOpen() { try { string a = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar); string root = Directory.GetParent(a)?.FullName ?? a; string setup = Path.Combine(root, "SiaSetup-Utils-User.exe"); if (!File.Exists(setup)) return false; System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(setup) { WorkingDirectory = root, UseShellExecute = true }); return true; } catch { return false; } } }
+internal static class BarClockUpdate { public static SiaGlobe.UI.Kit.Updates.SiaSetupLaunchResult TryOpen() => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup-User-Utilities.exe"); }
 public sealed class MainWindow : SiaShellWindow
 {
     private readonly BarClockHost _host; private readonly SevenSegmentDisplay _clock = new() { Width = 760, Height = 190, HorizontalAlignment = HorizontalAlignment.Left }; private readonly TextBlock _date = new(), _weather = new(), _hint = new(); private readonly DispatcherTimer _timer; private System.Net.HttpListener? _http;
