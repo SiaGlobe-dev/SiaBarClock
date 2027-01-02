@@ -28,9 +28,9 @@
     <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Version>0.1.28</Version>
-    <FileVersion>0.1.28</FileVersion>
-    <AssemblyVersion>0.1.28</AssemblyVersion>
+    <Version>0.1.30</Version>
+    <FileVersion>0.1.30</FileVersion>
+    <AssemblyVersion>0.1.30</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>

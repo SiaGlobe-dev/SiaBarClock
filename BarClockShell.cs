@@ -60,7 +60,7 @@ public sealed class BarClockHost : ISiaProgramHost
     public string? ExecuteCommand(string cmd) { if (cmd != SiaBuiltInCommands.UpdatesCheck) return null; var launch = BarClockUpdate.TryOpen(); if (launch.Started) return this["settings.update_started"]; SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.ShowForActive(launch); return SiaGlobe.UI.Kit.Windows.SiaUpdateNoticeWindow.MessageForActive(launch); }
     public void WriteLog(string m) { }
 }
-internal static class BarClockUpdate { public static SiaGlobe.UI.Kit.Updates.SiaSetupLaunchResult TryOpen() => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup-User-Utilities.exe"); }
+internal static class BarClockUpdate { public static SiaGlobe.UI.Kit.Updates.SiaSetupLaunchResult TryOpen() => SiaGlobe.UI.Kit.Updates.SiaSetupLauncher.TryLaunch(AppContext.BaseDirectory, "SiaSetup.exe"); }
 public sealed class MainWindow : SiaShellWindow
 {
     private readonly BarClockHost _host; private readonly SevenSegmentDisplay _clock = new() { Width = 760, Height = 190, HorizontalAlignment = HorizontalAlignment.Left }; private readonly TextBlock _date = new(), _weather = new(), _hint = new(); private readonly DispatcherTimer _timer; private System.Net.HttpListener? _http;
